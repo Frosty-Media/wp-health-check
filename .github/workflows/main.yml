@@ -70,9 +70,6 @@ jobs:
           CHANGED_FILES: ${{ steps.ci-setup.outputs.files }}
           PHP_VERSION: ${{ matrix.php-version }}
 
-      - name: Show Psalm results in PR
-        if: ${{ always() && steps.psalm.outcome == 'failure' }}
-        run: cs2pr
 
   run-phpunit:
     name: Run PHPUnit

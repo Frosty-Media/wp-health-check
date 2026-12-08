@@ -6,6 +6,7 @@ namespace FrostyMedia\WpHealthCheck\Check;
 
 use FrostyMedia\WpHealthCheck\CheckResult;
 use FrostyMedia\WpHealthCheck\Status;
+use Override;
 use wpdb;
 use function sprintf;
 
@@ -32,6 +33,7 @@ final readonly class DatabaseCheck implements CheckInterface
     /**
      * @return string
      */
+    #[Override]
     public function getName(): string
     {
         return self::NAME;
@@ -40,6 +42,7 @@ final readonly class DatabaseCheck implements CheckInterface
     /**
      * @return CheckResult
      */
+    #[Override]
     public function run(): CheckResult
     {
         $this->wpdb->suppress_errors();

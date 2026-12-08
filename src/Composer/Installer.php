@@ -8,7 +8,6 @@ use RuntimeException;
 use function array_filter;
 use function array_merge;
 use function array_slice;
-use function array_values;
 use function count;
 use function explode;
 use function file_put_contents;
@@ -45,6 +44,7 @@ use function var_export;
  * }
  * ```
  * @package FrostyMedia\WpHealthCheck\Composer
+ * @psalm-api
  */
 final class Installer
 {
@@ -84,6 +84,7 @@ final class Installer
      * @param string $vendor_dir Absolute vendor directory.
      * @param array<string, mixed> $options The `extra.wp-health-check` options.
      * @return string The entry file's path.
+     * @throws RuntimeException When the web root doesn't exist or the file can't be written.
      */
     public static function write(string $root, string $vendor_dir, array $options = []): string
     {
@@ -223,6 +224,6 @@ PHP,
             $segments[] = $segment;
         }
 
-        return array_values($segments);
+        return $segments;
     }
 }

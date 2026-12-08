@@ -6,6 +6,7 @@ namespace FrostyMedia\WpHealthCheck\Check;
 
 use FrostyMedia\WpHealthCheck\CheckResult;
 use FrostyMedia\WpHealthCheck\Status;
+use Override;
 use wpdb;
 use function is_numeric;
 use function sprintf;
@@ -34,6 +35,7 @@ final readonly class SchemaVersionCheck implements CheckInterface
     /**
      * @return string
      */
+    #[Override]
     public function getName(): string
     {
         return self::NAME;
@@ -42,6 +44,7 @@ final readonly class SchemaVersionCheck implements CheckInterface
     /**
      * @return CheckResult
      */
+    #[Override]
     public function run(): CheckResult
     {
         $this->wpdb->suppress_errors();

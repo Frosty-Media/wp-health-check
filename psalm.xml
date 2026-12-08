@@ -18,4 +18,13 @@
             <directory name="vendor"/>
         </ignoreFiles>
     </projectFiles>
+
+    <issueHandlers>
+        <!-- php-stubs/wordpress-stubs docblocks Psalm can't parse. -->
+        <InvalidDocblock>
+            <errorLevel type="suppress">
+                <directory name="vendor"/>
+            </errorLevel>
+        </InvalidDocblock>
+    </issueHandlers>
 </psalm>

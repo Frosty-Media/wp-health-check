@@ -42,6 +42,7 @@ enum Status: string
      */
     public function httpCode(): int
     {
+        // phpcs:ignore PHPCompatibility.Variables.ForbiddenThisUseContexts -- enum methods have `$this`.
         return $this === self::FAIL ? self::HTTP_SERVICE_UNAVAILABLE : self::HTTP_OK;
     }
 
@@ -51,6 +52,7 @@ enum Status: string
      */
     private function severity(): int
     {
+        // phpcs:ignore PHPCompatibility.Variables.ForbiddenThisUseContexts -- enum methods have `$this`.
         return match ($this) {
             self::OK => 0,
             self::WARN => 1,

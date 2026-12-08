@@ -52,6 +52,7 @@ use const E_USER_ERROR;
  * $health_check->respond();
  * ```
  * @package FrostyMedia\WpHealthCheck
+ * @psalm-api
  */
 final class HealthCheck
 {

@@ -6,6 +6,7 @@ namespace FrostyMedia\WpHealthCheck\Check;
 
 use FrostyMedia\WpHealthCheck\CheckResult;
 use FrostyMedia\WpHealthCheck\Status;
+use Override;
 use function bin2hex;
 use function random_bytes;
 use function wp_cache_delete;
@@ -30,6 +31,7 @@ final readonly class ObjectCacheCheck implements CheckInterface
     /**
      * @return string
      */
+    #[Override]
     public function getName(): string
     {
         return self::NAME;
@@ -38,6 +40,7 @@ final readonly class ObjectCacheCheck implements CheckInterface
     /**
      * @return CheckResult
      */
+    #[Override]
     public function run(): CheckResult
     {
         if (!wp_using_ext_object_cache()) {

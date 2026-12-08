@@ -59,7 +59,7 @@ final readonly class Details
 
     /**
      * All details.
-     * @return array<string, array<string, mixed>>
+     * @return array<string, array<string, mixed>|null>
      */
     public function toArray(): array
     {

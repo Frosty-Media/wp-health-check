@@ -9,6 +9,7 @@ use FrostyMedia\WpHealthCheck\CheckResult;
 /**
  * A readiness check. Runs after a SHORTINIT boot: `$wpdb` and the object cache are loaded, plugins and themes aren't.
  * @package FrostyMedia\WpHealthCheck\Check
+ * @psalm-api
  */
 interface CheckInterface
 {

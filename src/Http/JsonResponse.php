@@ -23,7 +23,9 @@ final class JsonResponse
     private const array REASONS = [200 => 'OK', 503 => 'Service Unavailable'];
 
     /**
-     * Encode the body.
+     * Encode the body. It's served as `application/json`, so it isn't an HTML/XSS sink.
+     * @psalm-taint-escape html
+     * @psalm-taint-escape has_quotes
      * @param array $data
      * @param bool $pretty
      * @return string

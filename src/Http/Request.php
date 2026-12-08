@@ -27,7 +27,7 @@ final readonly class Request
 
     /**
      * Request constructor.
-     * @param array<string, mixed> $query The query string parameters.
+     * @param array<array-key, mixed> $query The query string parameters.
      * @param string $method The HTTP method.
      * @param string|null $token The `X-Health-Check-Token` request header.
      */
@@ -45,12 +45,11 @@ final readonly class Request
     public static function fromGlobals(): self
     {
         // phpcs:disable SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable
-        $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
         $token = $_SERVER[self::TOKEN_HEADER] ?? null;
 
         return new self(
             $_GET,
-            is_string($method) ? strtoupper($method) : 'GET',
+            strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET')),
             is_string($token) ? $token : null
         );
         // phpcs:enable
