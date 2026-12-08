@@ -74,6 +74,8 @@ jobs:
   run-phpunit:
     name: Run PHPUnit
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     strategy:
       matrix:
         php-version: [ "8.4", "8.5" ]
@@ -98,6 +100,8 @@ jobs:
   run-e2e:
     name: End-to-end (WordPress + MySQL)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     services:
       mysql:
         image: mysql:8.4
