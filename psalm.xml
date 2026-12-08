@@ -8,19 +8,23 @@
     findUnusedBaselineEntry="true"
     findUnusedCode="true"
 >
-    <plugins>
-        <pluginClass class="PsalmWordPress\Plugin" />
-    </plugins>
-
     <stubs>
         <file name="vendor/php-stubs/wordpress-stubs/wordpress-stubs.php"/>
     </stubs>
 
     <projectFiles>
-        <directory name="mu-plugins"/>
         <directory name="src"/>
         <ignoreFiles>
             <directory name="vendor"/>
         </ignoreFiles>
     </projectFiles>
+
+    <issueHandlers>
+        <!-- php-stubs/wordpress-stubs docblocks Psalm can't parse. -->
+        <InvalidDocblock>
+            <errorLevel type="suppress">
+                <directory name="vendor"/>
+            </errorLevel>
+        </InvalidDocblock>
+    </issueHandlers>
 </psalm>

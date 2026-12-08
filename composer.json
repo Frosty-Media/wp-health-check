@@ -1,6 +1,7 @@
 {
   "name": "frosty-media/wp-health-check",
-  "description": "A simple WordPress health check endpoint.",
+  "description": "A WordPress health check endpoint that does not depend on WordPress fully loading.",
+  "type": "library",
   "license": "MIT",
   "authors": [
     {
@@ -13,7 +14,6 @@
     "allow-plugins": {
       "composer/installers": true,
       "dealerdirect/phpcodesniffer-composer-installer": true,
-      "phpstan/extension-installer": true,
       "roots/wordpress-core-installer": true
     },
     "optimize-autoloader": true,
@@ -25,17 +25,17 @@
   },
   "require": {
     "php": "^8.4",
-    "symfony/http-foundation": "^7.4 || ^8.1.11"
+    "ext-json": "*",
+    "ext-mbstring": "*"
   },
   "require-dev": {
     "dealerdirect/phpcodesniffer-composer-installer": "^1.0.0",
     "php-stubs/wordpress-stubs": "^7.1",
     "phpcompatibility/php-compatibility": "*",
-    "phpstan/extension-installer": "^1.4",
+    "phpunit/phpunit": "^11.1",
     "roots/wordpress": "^7.1",
     "slevomat/coding-standard": "~8.18",
     "squizlabs/php_codesniffer": "^3.13 || ^4.0.2",
-    "szepeviktor/phpstan-wordpress": "^2.0",
     "vimeo/psalm": "^7.22",
     "wp-coding-standards/wpcs": "^3.4"
   },
@@ -44,12 +44,28 @@
       "FrostyMedia\\WpHealthCheck\\": "src/"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "FrostyMedia\\WpHealthCheck\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "wp-health-check": {
+      "web-root": "wordpress"
+    }
+  },
   "scripts": {
+    "health-check:install": [
+      "FrostyMedia\\WpHealthCheck\\Composer\\Installer::install"
+    ],
     "phpcs": [
       "./vendor/bin/phpcs --standard=phpcs-ruleset.xml"
     ],
     "psalm": [
       "./vendor/bin/psalm"
+    ],
+    "test": [
+      "./vendor/bin/phpunit"
     ]
   }
 }

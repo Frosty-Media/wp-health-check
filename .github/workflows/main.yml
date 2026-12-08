@@ -18,7 +18,7 @@ jobs:
         php-version: [ "8.4" ]
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup
         id: ci-setup
@@ -50,7 +50,7 @@ jobs:
         php-version: [ "8.4" ]
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup
         id: ci-setup
@@ -70,6 +70,85 @@ jobs:
           CHANGED_FILES: ${{ steps.ci-setup.outputs.files }}
           PHP_VERSION: ${{ matrix.php-version }}
 
-      - name: Show Psalm results in PR
-        if: ${{ always() && steps.psalm.outcome == 'failure' }}
-        run: cs2pr
+
+  run-phpunit:
+    name: Run PHPUnit
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        php-version: [ "8.4", "8.5" ]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+        env:
+          COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress
+
+      - name: Run PHPUnit
+        run: composer test
+
+  run-e2e:
+    name: End-to-end (WordPress + MySQL)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      WP_HEALTH_CHECK_TOKEN: e2e-token
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mysqli
+          coverage: none
+        env:
+          COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install dependencies (WordPress via roots/wordpress)
+        run: composer update --no-interaction --no-progress
+
+      - name: Install WordPress and generate the health check entry file
+        run: |
+          php tests/e2e/setup.php http://127.0.0.1:8080
+          composer health-check:install
+          cat wordpress/health-check.php
+
+      - name: Start PHP's web server
+        run: |
+          php -d opcache.enable=0 -S 127.0.0.1:8080 -t wordpress > /tmp/php-server.log 2>&1 &
+          sleep 2
+
+      - name: Run end-to-end checks
+        run: bash tests/e2e/run.sh
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+
+      - name: PHP server log
+        if: ${{ failure() }}
+        run: cat /tmp/php-server.log
