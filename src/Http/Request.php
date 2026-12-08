@@ -49,7 +49,7 @@ final readonly class Request
 
         return new self(
             $_GET,
-            strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET')),
+            strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET'),
             is_string($token) ? $token : null
         );
         // phpcs:enable
