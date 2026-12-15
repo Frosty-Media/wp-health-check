@@ -48,7 +48,7 @@ use const E_USER_ERROR;
  * ```php
  * $health_check = HealthCheck::fromGlobals();
  * $health_check->beforeWordPress(); // `?live` responds here, without WordPress.
- * require '/path/to/wp-load.php';  // SHORTINIT boot: database + object cache only.
+ * require '/path/to/wp-load.php'; // SHORTINIT boot: database + object cache only.
  * $health_check->respond();
  * ```
  * @package FrostyMedia\WpHealthCheck

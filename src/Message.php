@@ -25,8 +25,10 @@ final class Message
 
     public const int MAX_LENGTH = 300;
     private const string ELLIPSIS = '…';
+
     // Everything from a trace marker onward is dropped.
     private const string TRACE_MARKERS = '/(?:Stack trace|Backtrace):/i';
+
     // Absolute paths to PHP files (Unix or Windows), replaced by their basename.
     private const string PHP_PATH = '#(?:[A-Za-z]:)?(?:[\\\\/][^\s\\\\/:\'"()<>]+)+\.php#';
 
