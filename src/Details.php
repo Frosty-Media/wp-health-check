@@ -39,6 +39,7 @@ final readonly class Details
     private const string BUILD_FILE = '.info';
     private const int COMMIT_LENGTH = 7;
     private const int MAX_ALLOPTIONS_MISMATCHES = 20;
+
     // `autoload` values WordPress loads into `alloptions` (6.6+ uses on/auto-on/auto; older sites use yes).
     private const string AUTOLOAD_VALUES = "'yes', 'on', 'auto-on', 'auto'";
 

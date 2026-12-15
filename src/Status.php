@@ -20,10 +20,11 @@ enum Status: string
 
     /**
      * The worst of a set of statuses (FAIL > WARN > OK). An empty set is OK.
-     * @param Status ...$statuses
+     * phpcs:disable PHPCompatibility.FunctionDeclarations.NewParamTypeDeclarations.SelfOutsideClassScopeFound -- PHPCompatibility 9.3 predates enums.
+     * @param self ...$statuses
      * @return self
      */
-    public static function worst(Status ...$statuses): self
+    public static function worst(self ...$statuses): self
     {
         $worst = self::OK;
         foreach ($statuses as $status) {
@@ -34,6 +35,7 @@ enum Status: string
 
         return $worst;
     }
+    // phpcs:enable PHPCompatibility.FunctionDeclarations.NewParamTypeDeclarations.SelfOutsideClassScopeFound
 
     /**
      * The HTTP status code for a response with this status.
