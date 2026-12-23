@@ -234,12 +234,12 @@ final class HealthCheck
         }
 
         return [
-            'details' => (new Details(
+            'details' => new Details(
                 $wpdb,
                 is_object($wp_object_cache) ? $wp_object_cache : null,
                 is_string($wp_version) ? $wp_version : '',
                 is_int($wp_db_version) ? $wp_db_version : 0
-            ))->toArray(),
+            )->toArray(),
         ];
     }
 
