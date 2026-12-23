@@ -1,7 +1,20 @@
 name: CI Tests
 
+# A change to only Markdown or docs/ skips CI.
 on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+
+permissions:
+  contents: read
+  pull-requests: read
 
 # Cancels all previous workflow runs for the same branch that have not yet completed.
 concurrency:
@@ -69,7 +82,6 @@ jobs:
         env:
           CHANGED_FILES: ${{ steps.ci-setup.outputs.files }}
           PHP_VERSION: ${{ matrix.php-version }}
-
 
   run-phpunit:
     name: Run PHPUnit
